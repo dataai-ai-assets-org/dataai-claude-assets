@@ -25,7 +25,7 @@ not for industry framing, not for references. Every call is the same
 pattern: take a company name (and optional industry/context), research the
 prospect and their industry on the public web, draft both the
 industry-opportunity slide and the AI use cases fresh from that research,
-and render the result in ELCA's visual style via elca-pptx. Reference-project
+and render the result in ELCA's visual style via the organization's elca-pptx skill. Reference-project
 slides get the same treatment: nothing pre-loaded, every call gets its
 reference slides fresh, merged verbatim from a deck the user points to — see
 Step 6.
@@ -40,10 +40,11 @@ richer version of this skill if that tradeoff ever needs revisiting.
 ## Dependency: elca-pptx
 
 This skill renders through the **elca-pptx** skill's template and helpers
-(`T()`/`LL()`) — it does not draw slides itself. Both skills ship together
-in the **plugin-ppt-generator** plugin precisely so this dependency is
-always satisfied: elca-pptx sits next to this skill under the plugin's
-`skills/` directory, and `build_presales_deck.py` finds it there on its own.
+(`T()`/`LL()`) — it does not draw slides itself. elca-pptx is **not bundled
+in this plugin**; it comes from the organization's skill library and must be
+available in your environment. `build_presales_deck.py` looks for it in the
+usual skill locations (e.g. `~/.claude/skills/elca-pptx`) and honors
+`ELCA_PPTX_SKILL_DIR` if it lives elsewhere.
 
 Read elca-pptx's SKILL.md before your first build anyway. The rendering
 rules there (never `clear()`/`add_run()`/`font.*` on layout placeholders)
@@ -58,8 +59,7 @@ black pillar titles and broken bullets.
 ## Dependency: deck-merger
 
 Reference-project slides come from the **deck-merger** skill, which ships in
-the separate **plugin-deck-merger** plugin — not bundled here the way
-elca-pptx is. Check it's installed (`/plugin list`) before Step 6; if it
+the separate **plugin-deck-merger** plugin — also not bundled here. Check it's installed (`/plugin list`) before Step 6; if it
 isn't, tell the user and skip references for this call rather than
 fabricating slide content by hand.
 

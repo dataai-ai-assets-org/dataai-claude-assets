@@ -34,11 +34,9 @@ sys.path.insert(0, SCRIPT_DIR)
 # Path to the elca-pptx skill's helpers — this skill depends on elca-pptx
 # for correct ELCA-branded rendering (see SKILL.md, "Dependency: elca-pptx").
 #
-# Both skills ship together in the plugin-ppt-generator plugin, so the
-# common case needs no configuration: elca-pptx is a sibling directory under
-# the plugin's skills/ folder and is found relative to this file. The other
-# candidates keep the script working when the skills are installed
-# standalone. Resolution stops at the first directory that actually contains
+# elca-pptx is NOT bundled in this plugin; it comes from the organization's
+# skill library. Set ELCA_PPTX_SKILL_DIR to point at it, or install it in one
+# of the standard skill locations below. Resolution stops at the first directory that actually contains
 # the helpers, so a stale env var or leftover legacy path can't silently win
 # over a real installation.
 def _find_elca_pptx_skill_dir():
@@ -47,6 +45,7 @@ def _find_elca_pptx_skill_dir():
         os.environ.get("ELCA_PPTX_SKILL_DIR"),
         os.path.join(plugin_root, "skills", "elca-pptx") if plugin_root else None,
         os.path.abspath(os.path.join(SCRIPT_DIR, "..", "..", "elca-pptx")),
+        os.path.join(os.path.expanduser("~"), ".claude", "skills", "elca-pptx"),
         "/root/.claude/skills/synced/elca-pptx",
     ]
     checked = []
