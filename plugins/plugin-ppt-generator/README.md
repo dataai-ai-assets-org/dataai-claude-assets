@@ -1,21 +1,19 @@
 # plugin-ppt-generator
 
-PowerPoint tooling for ELCA's Data, Analytics & AI Business Line. Bundles the
-branded rendering toolkit and the pre-sales deck generator that builds on it,
-so they install, version, and update as one unit.
+PowerPoint tooling for ELCA's Data, Analytics & AI Business Line: the pre-sales
+deck generator. It renders through the organization's **elca-pptx** skill, which
+is provided by the org skill library and is not bundled here.
 
 ## What's inside
 
 | Skill | What it does | Triggers on |
 |---|---|---|
-| `elca-pptx` | Builds natively ELCA-branded PPTX from the ELCA / ELCAi templates — correct fonts, colors, bullets — using the `T()` / `LL()` helpers that avoid overriding layout styling. | Any request to create, rebuild, or add slides to an ELCA-looking deck; also fixing decks with wrong colors, missing bullets, or overridden fonts. |
 | `presales-deck-generator` | Assembles a first-call pre-sales deck for a named prospect: an industry-opportunity slide and a company-specific AI use-case slide, both drafted live from public research, plus reference-project slides merged in verbatim from a reference deck the user points to — no general ELCA or Business Line content, no maintained content library at all, just what's specific to the call. | "Build me a deck for our call with Acme AG", "slides for the first meeting with …", regenerating an existing pre-sales deck for a different company. |
 
 `presales-deck-generator` renders through `elca-pptx` rather than drawing
-slides itself. That dependency is the reason these two travel together:
-installed separately, the generator has to be told where the template and
-helpers live; installed as this plugin, it finds them as a sibling under
-`skills/` with no configuration.
+slides itself. `elca-pptx` must be available from the organization's skill
+library (e.g. `~/.claude/skills/elca-pptx`); if it lives elsewhere, set
+`ELCA_PPTX_SKILL_DIR` to its directory.
 
 It also depends on the **deck-merger** skill (in the separate
 **plugin-deck-merger** plugin) to splice in reference-project slides — that
@@ -29,12 +27,8 @@ plugin-ppt-generator/
 ├── .claude-plugin/
 │   └── plugin.json                     # manifest — only this file lives here
 ├── README.md
+├── evals/
 └── skills/
-    ├── elca-pptx/
-    │   ├── SKILL.md
-    │   ├── ELCA PPT Template.pptx      # corporate template
-    │   ├── ELCAi PPT Template.pptx     # ELCAi template
-    │   └── scripts/pptx_helpers.py     # T, LL, SHAPETB, BLANKTITLE
     └── presales-deck-generator/
         ├── SKILL.md
         └── scripts/

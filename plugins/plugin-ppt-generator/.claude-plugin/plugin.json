@@ -1,6 +1,6 @@
 {
   "name": "plugin-ppt-generator",
-  "description": "Builds ELCA-branded PowerPoint decks for the Data, Analytics & AI Business Line — pre-sales decks for a named prospect, plus the branded PPTX rendering toolkit they are built on.",
+  "description": "Builds ELCA-branded PowerPoint decks for the Data, Analytics & AI Business Line — pre-sales decks for a named prospect, rendered through the organization's elca-pptx skill.",
   "keywords": [
     "pptx",
     "presentation",
